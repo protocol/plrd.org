@@ -112,6 +112,19 @@ test('Martin Borch Jensen is a native episode with sourced metadata, local share
   assert.match(fs.readFileSync('public/feed.xml', 'utf8'), new RegExp(`https://www\\.plrd\\.org/talks/${slug}/`))
 })
 
+test('existing free-text guest slugs keep readable non-link bylines', async () => {
+  for (const [slug, expectedName] of [
+    ['jbp-allison-duettmann', 'Allison Duettmann'],
+    ['jbp-konrad-kording', 'Konrad Kording'],
+    ['jbp-tom-oxley', 'Tom Oxley'],
+  ]) {
+    const { document } = new JSDOM(renderToStaticMarkup(await TalkPage({ params: Promise.resolve({ slug }) }))).window
+    const byline = document.querySelector('h1').nextElementSibling
+    assert.ok(byline.textContent.includes(expectedName), `${slug} must preserve its readable guest name`)
+    assert.equal([...byline.querySelectorAll('a')].some((link) => link.textContent === expectedName), false)
+  }
+})
+
 test('unknown talk slugs retain Not Found metadata', async () => {
   assert.deepEqual(await metadataFor('metadata-test-missing'), { title: 'Not Found' })
 })

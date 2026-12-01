@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { talks, authors } from '@/lib/content'
 import { siteConfig } from '@/lib/site-config'
+import { slugToName } from '@/lib/format'
 import AuthorCard from '@/components/AuthorCard'
 import Breadcrumb from '@/components/Breadcrumb'
 
@@ -82,7 +83,7 @@ export default async function TalkPage({ params }: Props) {
           {talk.authors.map((authorSlug) => (
             authors.some((author) => author.slug === authorSlug)
               ? <AuthorCard key={authorSlug} slug={authorSlug} />
-              : <span key={authorSlug} className="inline-flex items-center rounded-full border border-gray-200 px-3 py-1.5 text-sm">{authorSlug}</span>
+              : <span key={authorSlug} className="inline-flex items-center rounded-full border border-gray-200 px-3 py-1.5 text-sm">{slugToName(authorSlug)}</span>
           ))}
         </div>
       )}
