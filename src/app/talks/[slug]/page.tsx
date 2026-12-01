@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { talks } from '@/lib/content'
+import { talks, authors } from '@/lib/content'
 import { siteConfig } from '@/lib/site-config'
 import AuthorCard from '@/components/AuthorCard'
 import Breadcrumb from '@/components/Breadcrumb'
@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const youtubeId = extractYoutubeId(talk.html || '')
   // hqdefault is available even for videos without a max-resolution upload.
   // Social crawlers cannot run an image's client-side error fallback.
-  const image = youtubeId
+  const image = talk.coverImage || (youtubeId
     ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
-    : siteConfig.avatar
+    : siteConfig.avatar)
   return {
     title: talk.title,
     description,
@@ -63,6 +63,10 @@ export default async function TalkPage({ params }: Props) {
 
   const youtubeId = talk.html ? extractYoutubeId(talk.html) : null
   const spotifyEpisodeId = talk.html ? extractSpotifyEpisodeId(talk.html) : null
+  // Existing talks retain their embed-only presentation. Notes are opt-in.
+  const bodyHtml = talk.showBody
+    ? talk.html.replace(/<p>\s*\{\{[<&].*?(?:youtube|spotify)\s+.*?\}\}\s*<\/p>\s*/g, '')
+    : ''
 
   return (
     <div className="max-w-6xl mx-auto px-6 pt-8 pb-16">
@@ -76,11 +80,13 @@ export default async function TalkPage({ params }: Props) {
       {talk.authors.length > 0 && (
         <div className="flex flex-wrap gap-2 mb-6">
           {talk.authors.map((authorSlug) => (
-            <AuthorCard key={authorSlug} slug={authorSlug} />
+            authors.some((author) => author.slug === authorSlug)
+              ? <AuthorCard key={authorSlug} slug={authorSlug} />
+              : <span key={authorSlug} className="inline-flex items-center rounded-full border border-gray-200 px-3 py-1.5 text-sm">{authorSlug}</span>
           ))}
         </div>
       )}
-      {talk.abstract && <p className="text-gray-700 leading-relaxed mb-6">{talk.abstract}</p>}
+      {!talk.showBody && talk.abstract && <p className="text-gray-700 leading-relaxed mb-6">{talk.abstract}</p>}
       {youtubeId && (
         <div className="mb-6 rounded-lg overflow-hidden border border-gray-100">
           <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
@@ -110,6 +116,7 @@ export default async function TalkPage({ params }: Props) {
       {talk.venue_url && (
         <a href={talk.venue_url} className="text-blue hover:underline text-sm mt-4 inline-block">Venue website</a>
       )}
+      {bodyHtml && <div className="page-content mt-8 max-w-3xl" dangerouslySetInnerHTML={{ __html: bodyHtml }} />}
     </div>
   )
 }

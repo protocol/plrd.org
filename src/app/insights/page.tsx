@@ -94,7 +94,7 @@ export default async function InsightsPage({
         title: t.title,
         description: t.abstract,
         areas: t.areas ?? [],
-        image: youtubeThumb(t.html) || (/podcast/i.test(`${t.venue} ${t.venue_location}`) ? '/images/podcast.webp' : ''),
+        image: t.coverImage || youtubeThumb(t.html) || (/podcast/i.test(`${t.venue} ${t.venue_location}`) ? '/images/podcast.webp' : ''),
         date: t.date || '',
       })),
     },
@@ -118,7 +118,7 @@ export default async function InsightsPage({
         areaLabel: [areaTitle(t.areas?.[0]), t.venue].filter(Boolean).join(' · '),
         areaSlug: t.areas?.[0] || 'default',
         date: t.date || '',
-        image: youtubeThumb(t.html) || (isPodcast ? '/images/podcast.webp' : undefined),
+        image: t.coverImage || youtubeThumb(t.html) || (isPodcast ? '/images/podcast.webp' : undefined),
         _sort: t.date || '',
       }
     }),

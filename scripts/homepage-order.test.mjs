@@ -9,10 +9,17 @@ import { JSDOM } from 'jsdom'
 import 'next/dist/server/node-environment.js'
 import { unstable_getResponseFromNextConfig } from 'next/experimental/testing/server.js'
 
+// Match next.config.ts; Next normally injects this into the client bundle.
+process.env.__NEXT_MANUAL_TRAILING_SLASH = 'true'
+
 const { default: HomePage } = source('app/page.tsx')
 const { default: InsightCarousel } = source('components/InsightCarousel.tsx')
 const { default: RDPipeline } = source('components/RDPipeline.tsx')
-const { listedBlogPosts } = source('lib/content.ts')
+const { listedBlogPosts, talks } = source('lib/content.ts')
+const { default: InsightsPage } = source('app/insights/page.tsx')
+const { default: InsightsExplorer } = source('components/InsightsExplorer.tsx')
+const { default: TalksPage } = source('app/talks/page.tsx')
+const { default: AreaFilteredListing } = source('components/AreaFilteredListing.tsx')
 
 test('homepage carousel links the published Introducing Neuro Atlas Blog item directly to PL Neuro', async (t) => {
   t.mock.method(globalThis, 'fetch', async () => Response.json({
@@ -40,7 +47,7 @@ test('homepage carousel links the published Introducing Neuro Atlas Blog item di
   assert.ok(carousel)
   assert.equal(carousel.props.items.length, 8, 'retain the existing latest-eight carousel')
   assert.equal(carousel.props.items.filter((item) => item.slug === slug).length, 1)
-  assert.deepEqual(carousel.props.items[0], {
+  assert.deepEqual(carousel.props.items.find((item) => item.slug === slug), {
     title: post.title, date: post.date, type: 'Blog', permalink: url,
     slug, areas: [], coverImage: hero,
   })
@@ -51,6 +58,42 @@ test('homepage carousel links the published Introducing Neuro Atlas Blog item di
   assert.match(card.textContent, /Blog/)
   assert.match(card.textContent, /Nov 19, 2026/)
   assert.ok([...card.querySelectorAll('[style]')].some((node) => node.style.backgroundImage.includes(hero)), 'render the exact published hero')
+})
+
+test('the latest Martin Borch Jensen episode reaches the homepage carousel and native Talks & Podcasts Insights', async () => {
+  const slug = 'jbp-martin-borch-jensen'
+  const talk = talks.find((talk) => talk.slug === slug)
+  assert.ok(talk)
+  const href = `/talks/${slug}/`
+  const image = '/images/talks/jbp-martin-borch-jensen.jpg'
+  const carousel = elements(await HomePage()).find((node) => node.type === InsightCarousel)
+  assert.equal(carousel.props.items.length, 8, 'keep the latest-eight carousel')
+  assert.equal(carousel.props.items.filter((item) => item.slug === slug).length, 1)
+  assert.equal(carousel.props.items[0].slug, slug, 'the Nov. 30 episode leads the date-sorted feed')
+  assert.equal(carousel.props.items[0].coverImage, image)
+  assert.equal(carousel.props.items[0].permalink, href, 'native links need their trailing slash')
+  assert.equal(carousel.props.items[0].type, 'Talks & Podcasts')
+  const { document } = new JSDOM(renderToStaticMarkup(createElement(InsightCarousel, carousel.props))).window
+  const card = document.querySelector(`a[href="${href}"]`)
+  assert.ok(card)
+  assert.equal(card.querySelector('h4').textContent, talk.title)
+  assert.match(card.textContent, /Nov 30, 2026/)
+  assert.ok([...card.querySelectorAll('[style]')].some((node) => node.style.backgroundImage.includes(image)))
+
+  const explorer = elements(await InsightsPage({ searchParams: Promise.resolve({ area: 'neurotech' }) })).find((node) => node.type === InsightsExplorer)
+  assert.equal(explorer.props.initialArea, 'neurotech')
+  const section = explorer.props.sections.find((section) => section.key === 'talks')
+  assert.equal(section.label, 'Talks & Podcasts')
+  assert.equal(section.items.filter((item) => item.key === slug).length, 1)
+  assert.deepEqual(section.items[0], {
+    key: slug, href, eyebrow: 'Juan Benet Podcast · Podcast · Nov 30, 2026',
+    title: talk.title, description: talk.abstract, areas: ['neurotech'], image, date: talk.date,
+  })
+  const renderedInsights = new JSDOM(renderToStaticMarkup(createElement(InsightsExplorer, explorer.props))).window.document
+  assert.ok(renderedInsights.querySelector(`a[href="${href}"]`), 'the actual Neurotech-filtered Insights feed renders the episode')
+  const listing = elements(await TalksPage()).find((node) => node.type === AreaFilteredListing)
+  assert.equal(listing.props.tiles[0].key, slug)
+  assert.equal(listing.props.tiles[0].image, image)
 })
 
 test('the Neuro Atlas search destination redirects to the public article without changing other Blog routes', async () => {

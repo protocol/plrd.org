@@ -73,15 +73,15 @@ function getLatestUpdates(count: number): UpdateItem[] {
       title: t.title || t.slug,
       date: t.date || '',
       type: 'Talks & Podcasts',
-      permalink: `/talks/${t.slug}`,
+      permalink: `/talks/${t.slug}/`,
       slug: t.slug,
       areas: (t.areas || []).filter(Boolean) as string[],
       // Podcasts rarely have a YouTube thumbnail — fall back to the studio-mic image.
-      coverImage: youtubeId
+      coverImage: t.coverImage || (youtubeId
         ? getYouTubeThumbnail(youtubeId)
         : isPodcast
           ? '/images/podcast.webp'
-          : undefined,
+          : undefined),
     }
   })
 

@@ -53,18 +53,30 @@ test('Insights never fetches external Radar even with a healthy configured Curat
   assert.equal(elementsOfType(tree, InsightsExplorer)[0].props.initialArea, 'neurotech')
 })
 
-test('AUA ethical-AI podcast remains beside the newer Neuro Atlas article with verified source metadata', async (t) => {
+test('the latest native episode leads Radar ahead of the Neuro Atlas article', async (t) => {
   const { radar } = await renderInsights(t)
-  const [article, podcast] = radar.items
+  const [podcast, article] = radar.items
+  assert.equal(podcast.key, 'talk-jbp-martin-borch-jensen')
+  assert.equal(podcast.title, 'How to Get Faster Cures for All Diseases | Martin Borch Jensen')
+  assert.equal(podcast.type, 'Podcast')
+  assert.equal(podcast.areaSlug, 'neurotech')
+  assert.equal(podcast.date, 'Nov 30, 2026')
+  assert.equal(podcast.href, '/talks/jbp-martin-borch-jensen/')
+  assert.equal(podcast.image, '/images/talks/jbp-martin-borch-jensen.jpg')
   assert.equal(article.key, 'blog-introducing-neuro-atlas')
   assert.equal(article.date, 'Nov 19, 2026')
   assert.equal(article.href, 'https://www.plneuro.xyz/insights/introducing-neuro-atlas/')
   assert.equal(radar.edition, 'November 2026 Radar')
-  assert.equal(podcast.key, 'talk-aua-ethical-informed-ai')
+})
+
+test('AUA ethical-AI podcast retains its verified metadata in the complete Insights catalog', async (t) => {
+  const { tree } = await renderInsights(t)
+  const section = elementsOfType(tree, InsightsExplorer)[0].props.sections.find((section) => section.key === 'talks')
+  const podcast = section.items.find((item) => item.key === 'aua-ethical-informed-ai')
+  assert.ok(podcast)
   assert.equal(podcast.title, 'AUA Focus Series S2 E21: Focus on Ethical and Informed Use of AI')
-  assert.equal(podcast.type, 'Podcast')
-  assert.equal(podcast.areaSlug, 'economies-governance')
-  assert.equal(podcast.date, 'Nov 3, 2026')
+  assert.deepEqual(podcast.areas, ['economies-governance'])
+  assert.equal(new Date(podcast.date).toISOString().slice(0, 10), '2026-11-03')
   assert.equal(podcast.href, '/talks/aua-ethical-informed-ai/')
   assert.equal(podcast.image, 'https://i.ytimg.com/vi/8a6uw3OUhtc/maxresdefault.jpg')
   assert.match(podcast.description, /David Dao.*Maria Baghramian.*46 min/)

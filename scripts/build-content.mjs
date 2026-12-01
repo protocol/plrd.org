@@ -114,6 +114,8 @@ function buildTalks() {
     authors: t.authors || [],
     areas: t.areas || [],
     abstract: t.abstract || '',
+    ...(t.cover_image ? { coverImage: t.cover_image } : {}),
+    ...(t.show_body === true ? { showBody: true } : {}),
     html: renderMd(t.content),
   })).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
   return items
