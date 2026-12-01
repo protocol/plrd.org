@@ -34,6 +34,7 @@ export default async function TalksPage() {
     description: talk.abstract,
     areas: talk.areas ?? [],
     image:
+      talk.coverImage ||
       youtubeThumb(talk.html) ||
       (/podcast/i.test(`${talk.venue ?? ''} ${talk.venue_location ?? ''}`) ? '/images/podcast.webp' : ''),
   }))

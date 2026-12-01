@@ -1,0 +1,76 @@
+[
+  {
+    "surface": "home",
+    "viewport": {
+      "width": 1440,
+      "client": 1425,
+      "scroll": 1425
+    },
+    "title": "How to Get Faster Cures for All Diseases | Martin Borch Jensen",
+    "first": true,
+    "image": "url(\"http://127.0.0.1:3292/images/talks/jbp-martin-borch-jensen.jpg\")"
+  },
+  {
+    "surface": "talks-neuro-filters",
+    "viewport": {
+      "width": 1440,
+      "client": 1425,
+      "scroll": 1425
+    },
+    "episode": true
+  },
+  {
+    "surface": "detail",
+    "viewport": {
+      "width": 1440,
+      "client": 1425,
+      "scroll": 1425
+    },
+    "title": "How to Get Faster Cures for All Diseases | Martin Borch Jensen",
+    "iframe": "https://www.youtube.com/embed/XNNry8mgau0",
+    "canonical": "https://www.plrd.org/talks/jbp-martin-borch-jensen/",
+    "image": "https://www.plrd.org/images/talks/jbp-martin-borch-jensen.jpg",
+    "chapters": true
+  },
+  {
+    "surface": "home",
+    "viewport": {
+      "width": 390,
+      "client": 390,
+      "scroll": 390
+    },
+    "title": "How to Get Faster Cures for All Diseases | Martin Borch Jensen",
+    "first": true,
+    "image": "url(\"http://127.0.0.1:3292/images/talks/jbp-martin-borch-jensen.jpg\")"
+  },
+  {
+    "surface": "talks-neuro-filters",
+    "viewport": {
+      "width": 390,
+      "client": 390,
+      "scroll": 390
+    },
+    "episode": true
+  },
+  {
+    "surface": "detail",
+    "viewport": {
+      "width": 390,
+      "client": 390,
+      "scroll": 390
+    },
+    "title": "How to Get Faster Cures for All Diseases | Martin Borch Jensen",
+    "iframe": "https://www.youtube.com/embed/XNNry8mgau0",
+    "canonical": "https://www.plrd.org/talks/jbp-martin-borch-jensen/",
+    "image": "https://www.plrd.org/images/talks/jbp-martin-borch-jensen.jpg",
+    "chapters": true
+  },
+  {
+    "surface": "detail320",
+    "viewport": {
+      "width": 320,
+      "client": 320,
+      "scroll": 320
+    }
+  }
+]

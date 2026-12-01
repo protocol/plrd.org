@@ -7,6 +7,12 @@
     <atom:link href="https://www.plrd.org/feed.xml" rel="self" type="application/rss+xml"/>
     
     <item>
+      <title><![CDATA[How to Get Faster Cures for All Diseases | Martin Borch Jensen]]></title>
+      <link>https://www.plrd.org/talks/jbp-martin-borch-jensen/</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Most drug hypotheses are wrong, and testing them one at a time costs decades. Martin Borch Jensen on testing hundreds of therapies at once, and the data AI will need to cure diseases of aging.]]></description>
+    </item>
+    <item>
       <title><![CDATA[Introducing Neuro Atlas]]></title>
       <link>https://www.plneuro.xyz/insights/introducing-neuro-atlas/</link>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
@@ -149,12 +155,6 @@
       <link>https://protocol.ai/blog/attestation-follow-in-the-footsteps-of-tls/</link>
       <pubDate>Wed, 29 Oct 2025 00:00:00 GMT</pubDate>
       <description><![CDATA[Attestation could follow TLS's path: standardize trust signals, clarify roles, and mature tooling. A look at what it would take for remote attestation to become infrastructure-grade.]]></description>
-    </item>
-    <item>
-      <title><![CDATA[Universal Data Income: Paying Contributors on-Chain]]></title>
-      <link>https://www.plrd.org/talks/voc-david-dao/</link>
-      <pubDate>Wed, 08 Oct 2025 00:00:00 GMT</pubDate>
-      <description><![CDATA[AI was trained on us. How do we value data and pay the people who create it? David Dao, co-founder and Chief Scientist of GainForest, unpacks data valuation, Shapley values as a mechanism for attributing data contributions, and how a green data marketplace could fund conservation while improving AI ]]></description>
     </item>
     <item>
       <title><![CDATA[Threads From the 2025 Cypherpunk Retreat]]></title>

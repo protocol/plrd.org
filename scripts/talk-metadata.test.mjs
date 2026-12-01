@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { source } from './velocity/test-source-loader.mjs'
+import fs from 'node:fs'
+import matter from 'gray-matter'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { JSDOM } from 'jsdom'
 
-const { generateMetadata } = source('app/talks/[slug]/page.tsx')
+const { default: TalkPage, generateMetadata, generateStaticParams } = source('app/talks/[slug]/page.tsx')
 const { talks } = source('lib/content.ts')
 const { siteConfig } = source('lib/site-config.ts')
 const metadataFor = (slug) => generateMetadata({ params: Promise.resolve({ slug }) })
@@ -31,7 +35,7 @@ test('every current talk has matching Open Graph and X images and its own copy',
   for (const talk of talks) {
     const metadata = await metadataFor(talk.slug)
     const id = /youtube\s+([a-zA-Z0-9_-]+)/.exec(talk.html || '')?.[1]
-    const expected = id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : siteConfig.avatar
+    const expected = talk.coverImage || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : siteConfig.avatar)
     assert.deepEqual(metadata.openGraph.images, [expected], talk.slug)
     assert.deepEqual(metadata.twitter.images, [expected], talk.slug)
     assert.equal(metadata.twitter.title, talk.title, talk.slug)
@@ -56,6 +60,68 @@ test('future raw and encoded embeds select their own video, while video-less tal
     } finally {
       talks.splice(talks.indexOf(fixture), 1)
     }
+  }
+})
+
+test('Martin Borch Jensen is a native episode with sourced metadata, local share art and readable notes', async () => {
+  const slug = 'jbp-martin-borch-jensen'
+  const title = 'How to Get Faster Cures for All Diseases | Martin Borch Jensen'
+  const coverImage = '/images/talks/jbp-martin-borch-jensen.jpg'
+  const records = talks.filter((talk) => talk.slug === slug)
+  assert.equal(records.length, 1, 'the new episode must exist exactly once in generated native Talks content')
+  const [talk] = records
+  assert.equal(talk.title, title)
+  assert.equal(new Date(talk.date).toISOString().slice(0, 10), '2026-11-30')
+  assert.equal(talk.venue, 'Juan Benet Podcast')
+  assert.equal(talk.venue_url, 'https://www.juanbenetpodcast.com/p/faster-cures-all-diseases')
+  assert.deepEqual(talk.authors, ['juan-benet', 'Martin Borch Jensen'])
+  assert.deepEqual(talk.areas, ['neurotech'])
+  assert.equal(talk.abstract, 'Most drug hypotheses are wrong, and testing them one at a time costs decades. Martin Borch Jensen on testing hundreds of therapies at once, and the data AI will need to cure diseases of aging.')
+  assert.equal(talk.coverImage, coverImage)
+  const image = fs.readFileSync(`public${coverImage}`)
+  assert.equal(image.subarray(0, 3).toString('hex'), 'ffd8ff', 'the local thumbnail must be a real JPEG')
+  const record = matter(fs.readFileSync(`content/talks/${slug}/index.md`, 'utf8'))
+  assert.equal(record.data.cover_image, coverImage)
+  assert.match(record.content, /\{\{< youtube XNNry8mgau0 >\}\}/)
+  assert.match(record.content, /## Chapters/)
+  assert.ok(generateStaticParams().some((params) => params.slug === slug))
+  const metadata = await metadataFor(slug)
+  assert.equal(metadata.title, title)
+  assert.equal(metadata.alternates.canonical, `/talks/${slug}/`)
+  assert.equal(metadata.openGraph.publishedTime, talk.date)
+  assert.deepEqual(metadata.openGraph.images, [coverImage])
+  assert.deepEqual(metadata.twitter.images, [coverImage])
+  const { document } = new JSDOM(renderToStaticMarkup(await TalkPage({ params: Promise.resolve({ slug }) }))).window
+  assert.equal(document.querySelector('h1').textContent, title)
+  assert.equal(document.querySelectorAll('iframe').length, 1)
+  assert.equal(document.querySelector('iframe').getAttribute('src'), 'https://www.youtube.com/embed/XNNry8mgau0')
+  const byline = document.querySelector('h1').nextElementSibling
+  assert.match(byline.textContent, /Martin Borch Jensen/)
+  assert.equal([...byline.querySelectorAll('a')].some((link) => link.textContent === 'Martin Borch Jensen'), false, 'a free-text guest is not a nonexistent profile link')
+  const notes = document.querySelector('.page-content')
+  assert.ok(notes, 'render the supplied episode body, not only the abstract and embed')
+  assert.deepEqual([...notes.querySelectorAll('h2')].map((heading) => heading.textContent), ['Chapters', 'Links & references'])
+  assert.equal(notes.querySelectorAll('ul:first-of-type li').length, 30)
+  assert.ok(notes.querySelector('a[href="https://open.spotify.com/episode/01s6CG9JtDA8dIbknpKzeD"]'))
+  assert.ok(notes.querySelector('a[href="https://www.juanbenetpodcast.com/p/faster-cures-all-diseases"]'))
+  assert.equal(document.body.textContent.split(talk.abstract).length - 1, 1, 'the verbatim body already contains the summary; do not show it twice')
+  assert.equal(document.body.textContent.includes('{{'), false, 'the shortcode must not leak into the visible body')
+  const search = JSON.parse(fs.readFileSync('public/search-index.json', 'utf8')).filter((item) => item.relpermalink === `/talks/${slug}/`)
+  assert.equal(search.length, 1)
+  assert.equal(search[0].title, title)
+  assert.match(fs.readFileSync('public/feed.xml', 'utf8'), new RegExp(`https://www\\.plrd\\.org/talks/${slug}/`))
+})
+
+test('existing free-text guest slugs keep readable non-link bylines', async () => {
+  for (const [slug, expectedName] of [
+    ['jbp-allison-duettmann', 'Allison Duettmann'],
+    ['jbp-konrad-kording', 'Konrad Kording'],
+    ['jbp-tom-oxley', 'Tom Oxley'],
+  ]) {
+    const { document } = new JSDOM(renderToStaticMarkup(await TalkPage({ params: Promise.resolve({ slug }) }))).window
+    const byline = document.querySelector('h1').nextElementSibling
+    assert.ok(byline.textContent.includes(expectedName), `${slug} must preserve its readable guest name`)
+    assert.equal([...byline.querySelectorAll('a')].some((link) => link.textContent === expectedName), false)
   }
 })
 

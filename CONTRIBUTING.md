@@ -325,6 +325,8 @@ A brief overview of the talk content.
 
 **Cover image:** Place a `featured.jpg` or `featured.png` in the talk folder and reference it in the `resources` frontmatter.
 
+For a dedicated card and social preview image, set `cover_image: "/images/talks/your-talk.jpg"` and commit the image under `public/images/talks/`. It overrides the automatic YouTube thumbnail. Set `show_body: true` to display Markdown episode notes below the native embed; omit it to retain the existing embed-only presentation. The YouTube/Spotify shortcode is removed from the visible notes so the video is embedded only once.
+
 ### Add a Blog Post
 
 Create a folder in `content/blog/` with an `index.md` file.

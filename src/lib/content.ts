@@ -46,6 +46,10 @@ export type Talk = {
   authors: string[]
   areas: string[]
   abstract: string
+  /** Optional local cover override for cards and social metadata. */
+  coverImage?: string
+  /** Opt in to rendered episode notes below the native embeds. */
+  showBody?: boolean
   html: string
 }
 
