@@ -10,6 +10,7 @@ type InsightItem = {
   type: string
   permalink: string
   coverImage?: string
+  coverFit?: 'contain'
 }
 
 const TYPE_COLORS: Record<string, string> = {
@@ -63,7 +64,7 @@ export default function InsightCarousel({ items }: { items: InsightItem[] }) {
             >
               {item.coverImage ? (
                 <div
-                  className="h-[180px] bg-cover bg-center bg-gray-100"
+                  className={`h-[180px] bg-center bg-gray-100 ${item.coverFit === 'contain' ? 'bg-contain bg-no-repeat' : 'bg-cover'}`}
                   style={{ backgroundImage: `url('${item.coverImage}')` }}
                 />
               ) : (

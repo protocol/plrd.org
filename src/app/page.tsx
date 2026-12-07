@@ -82,6 +82,7 @@ function getLatestUpdates(count: number): UpdateItem[] {
         : isPodcast
           ? '/images/podcast.webp'
           : undefined),
+      ...(t.coverFit ? { coverFit: t.coverFit } : {}),
     }
   })
 

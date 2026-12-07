@@ -11,6 +11,7 @@ areas:
   - neurotech
 abstract: "Astera Neuro’s chief scientist Doris Tsao on how her lab decoded faces from neural activity, and what it would take to turn consciousness into an experimental science."
 cover_image: "/images/talks/jbp-doris-tsao.jpg"
+cover_fit: contain
 show_body: true
 ---
 

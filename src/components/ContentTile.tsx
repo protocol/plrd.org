@@ -19,6 +19,7 @@ export type ContentTileData = {
    * - a URL       → media header showing that cover image.
    */
   image?: string
+  imageFit?: 'contain'
 }
 
 /**
@@ -26,7 +27,7 @@ export type ContentTileData = {
  * on the Insights explorer and the /publications, /talks, /blog, /tutorials
  * listing pages so the tile view persists across "All …" links.
  */
-export function ContentTile({ href, eyebrow, title, description, external, badge, areaIcon, image }: ContentTileData) {
+export function ContentTile({ href, eyebrow, title, description, external, badge, areaIcon, image, imageFit }: ContentTileData) {
   const hasMedia = image !== undefined
   return (
     <Link
@@ -38,7 +39,7 @@ export function ContentTile({ href, eyebrow, title, description, external, badge
       {hasMedia &&
         (image ? (
           <div
-            className="h-40 bg-cover bg-center bg-gray-100"
+            className={`h-40 bg-center bg-gray-100 ${imageFit === 'contain' ? 'bg-contain bg-no-repeat' : 'bg-cover'}`}
             style={{ backgroundImage: `url('${image}')` }}
           />
         ) : (

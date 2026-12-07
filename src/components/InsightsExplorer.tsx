@@ -28,6 +28,7 @@ export type InsightTile = {
    * the card text-only.
    */
   image?: string
+  imageFit?: 'contain'
   /** ISO date string used to sort the unified "All types" feed newest-first. */
   date: string
 }

@@ -205,8 +205,15 @@ test('the Doris Tsao episode reaches the actual homepage carousel and native Neu
   assert.equal(section.label, 'Talks & Podcasts')
   assert.deepEqual(section.items.filter((item) => item.key === slug), [{
     key: slug, href, eyebrow: 'Juan Benet Podcast · Podcast · Dec 7, 2026',
-    title: talk.title, description: talk.abstract, areas: ['neurotech'], image, date: talk.date,
+    title: talk.title, description: talk.abstract, areas: ['neurotech'], image, imageFit: 'contain', date: talk.date,
   }])
   const insights = new JSDOM(renderToStaticMarkup(createElement(InsightsExplorer, explorer.props))).window.document
-  assert.equal(insights.querySelector(`a[href="${href}"] h3`).textContent, talk.title)
+  const insightsCard = insights.querySelector(`a[href="${href}"]:has(h3)`)
+  assert.equal(insightsCard.querySelector('h3').textContent, talk.title)
+  assert.ok(card.querySelector('.bg-contain.bg-no-repeat'), 'homepage must show the full text-bearing poster')
+  assert.ok(insightsCard.querySelector('.bg-contain.bg-no-repeat'), 'Insights must show the full text-bearing poster')
+  assert.ok(home.querySelector('a[href="/talks/jbp-martin-borch-jensen/"] .bg-cover'), 'retain other card styling')
+  const listing = elements(await TalksPage()).find((node) => node.type === AreaFilteredListing)
+  const talksPage = new JSDOM(renderToStaticMarkup(createElement(AreaFilteredListing, listing.props))).window.document
+  assert.ok(talksPage.querySelector(`a[href="${href}"] .bg-contain.bg-no-repeat`))
 })

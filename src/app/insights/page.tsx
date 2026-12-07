@@ -95,6 +95,7 @@ export default async function InsightsPage({
         description: t.abstract,
         areas: t.areas ?? [],
         image: t.coverImage || youtubeThumb(t.html) || (/podcast/i.test(`${t.venue} ${t.venue_location}`) ? '/images/podcast.webp' : ''),
+        ...(t.coverFit ? { imageFit: t.coverFit } : {}),
         date: t.date || '',
       })),
     },
