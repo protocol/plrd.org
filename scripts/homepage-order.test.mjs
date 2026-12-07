@@ -60,7 +60,7 @@ test('homepage carousel links the published Introducing Neuro Atlas Blog item di
   assert.ok([...card.querySelectorAll('[style]')].some((node) => node.style.backgroundImage.includes(hero)), 'render the exact published hero')
 })
 
-test('the latest Martin Borch Jensen episode reaches the homepage carousel and native Talks & Podcasts Insights', async () => {
+test('the Martin Borch Jensen episode reaches the homepage carousel and native Talks & Podcasts Insights', async () => {
   const slug = 'jbp-martin-borch-jensen'
   const talk = talks.find((talk) => talk.slug === slug)
   assert.ok(talk)
@@ -69,10 +69,10 @@ test('the latest Martin Borch Jensen episode reaches the homepage carousel and n
   const carousel = elements(await HomePage()).find((node) => node.type === InsightCarousel)
   assert.equal(carousel.props.items.length, 8, 'keep the latest-eight carousel')
   assert.equal(carousel.props.items.filter((item) => item.slug === slug).length, 1)
-  assert.equal(carousel.props.items[0].slug, slug, 'the Nov. 30 episode leads the date-sorted feed')
-  assert.equal(carousel.props.items[0].coverImage, image)
-  assert.equal(carousel.props.items[0].permalink, href, 'native links need their trailing slash')
-  assert.equal(carousel.props.items[0].type, 'Talks & Podcasts')
+  const carouselItem = carousel.props.items.find((item) => item.slug === slug)
+  assert.equal(carouselItem.coverImage, image)
+  assert.equal(carouselItem.permalink, href, 'native links need their trailing slash')
+  assert.equal(carouselItem.type, 'Talks & Podcasts')
   const { document } = new JSDOM(renderToStaticMarkup(createElement(InsightCarousel, carousel.props))).window
   const card = document.querySelector(`a[href="${href}"]`)
   assert.ok(card)
@@ -85,15 +85,14 @@ test('the latest Martin Borch Jensen episode reaches the homepage carousel and n
   const section = explorer.props.sections.find((section) => section.key === 'talks')
   assert.equal(section.label, 'Talks & Podcasts')
   assert.equal(section.items.filter((item) => item.key === slug).length, 1)
-  assert.deepEqual(section.items[0], {
+  assert.deepEqual(section.items.find((item) => item.key === slug), {
     key: slug, href, eyebrow: 'Juan Benet Podcast · Podcast · Nov 30, 2026',
     title: talk.title, description: talk.abstract, areas: ['neurotech'], image, date: talk.date,
   })
   const renderedInsights = new JSDOM(renderToStaticMarkup(createElement(InsightsExplorer, explorer.props))).window.document
   assert.ok(renderedInsights.querySelector(`a[href="${href}"]`), 'the actual Neurotech-filtered Insights feed renders the episode')
   const listing = elements(await TalksPage()).find((node) => node.type === AreaFilteredListing)
-  assert.equal(listing.props.tiles[0].key, slug)
-  assert.equal(listing.props.tiles[0].image, image)
+  assert.equal(listing.props.tiles.find((item) => item.key === slug)?.image, image)
 })
 
 test('the Neuro Atlas search destination redirects to the public article without changing other Blog routes', async () => {
@@ -182,4 +181,32 @@ test('homepage previews the three field-building steps under the four focus area
   const invitationIndex = nodes.indexOf(invitation)
   assert.ok(invitationIndex > focusIndex && focusIndex > heroIndex, 'invitation sits under the four focus areas')
   assert.ok(latestIndex > invitationIndex, 'news stays below the methodology band')
+})
+
+
+test('the Doris Tsao episode reaches the actual homepage carousel and native Neurotech Insights grid', async () => {
+  const slug = "jbp-doris-tsao"
+  const href = `/talks/${slug}/`
+  const image = "/images/talks/jbp-doris-tsao.jpg"
+  const talk = talks.find((item) => item.slug === slug)
+  assert.ok(talk, 'missing the Doris Tsao episode')
+  const carousel = elements(await HomePage()).find((node) => node.type === InsightCarousel)
+  const items = carousel.props.items
+  assert.equal(items.filter((item) => item.slug === slug).length, 1)
+  assert.ok(items.findIndex((item) => item.slug === slug) < items.findIndex((item) => item.slug === 'jbp-martin-borch-jensen'))
+  const home = new JSDOM(renderToStaticMarkup(createElement(InsightCarousel, carousel.props))).window.document
+  const card = home.querySelector(`a[href="${href}"]`)
+  assert.equal(card.querySelector('h4').textContent, talk.title)
+  assert.match(card.textContent, /Dec 7, 2026/)
+  assert.ok([...card.querySelectorAll('[style]')].some((node) => node.style.backgroundImage.includes(image)))
+  const explorer = elements(await InsightsPage({ searchParams: Promise.resolve({ area: 'neurotech' }) })).find((node) => node.type === InsightsExplorer)
+  assert.equal(explorer.props.initialArea, 'neurotech')
+  const section = explorer.props.sections.find((item) => item.key === 'talks')
+  assert.equal(section.label, 'Talks & Podcasts')
+  assert.deepEqual(section.items.filter((item) => item.key === slug), [{
+    key: slug, href, eyebrow: 'Juan Benet Podcast · Podcast · Dec 7, 2026',
+    title: talk.title, description: talk.abstract, areas: ['neurotech'], image, date: talk.date,
+  }])
+  const insights = new JSDOM(renderToStaticMarkup(createElement(InsightsExplorer, explorer.props))).window.document
+  assert.equal(insights.querySelector(`a[href="${href}"] h3`).textContent, talk.title)
 })

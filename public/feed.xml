@@ -7,6 +7,12 @@
     <atom:link href="https://www.plrd.org/feed.xml" rel="self" type="application/rss+xml"/>
     
     <item>
+      <title><![CDATA[Cracking the Neural Code of Consciousness | Dr. Doris Tsao]]></title>
+      <link>https://www.plrd.org/talks/jbp-doris-tsao/</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Astera Neuro’s chief scientist Doris Tsao on how her lab decoded faces from neural activity, and what it would take to turn consciousness into an experimental science.]]></description>
+    </item>
+    <item>
       <title><![CDATA[How to Get Faster Cures for All Diseases | Martin Borch Jensen]]></title>
       <link>https://www.plrd.org/talks/jbp-martin-borch-jensen/</link>
       <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
@@ -101,12 +107,6 @@
       <link>https://www.plrd.org/publications/how-to-obtain-complete-human-connectome/</link>
       <pubDate>Fri, 24 Apr 2026 00:00:00 GMT</pubDate>
       <description><![CDATA[A PL Neuro whitepaper outlining what it would take to obtain a complete human connectome at synaptic resolution within the next decade, including the technical and organizational bottlenecks facing large-scale human brain mapping.]]></description>
-    </item>
-    <item>
-      <title><![CDATA[Max Hodak — Restoring Sight, Growing Neurons on Silicon, and Expanding Human Intelligence]]></title>
-      <link>https://www.plrd.org/talks/jbp-max-hodak/</link>
-      <pubDate>Wed, 08 Apr 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[Juan Benet speaks with Max Hodak of Science Corporation about restoring sight with retinal implants, biohybrid neural interfaces that grow neurons on silicon, the Science BCI ecosystem, and paths toward expanding human intelligence.]]></description>
     </item>
     <item>
       <title><![CDATA[Announcing the Juan Benet Podcast: Launching With First Guest Max Hodak, CEO of Science Corp]]></title>

@@ -128,3 +128,36 @@ test('existing free-text guest slugs keep readable non-link bylines', async () =
 test('unknown talk slugs retain Not Found metadata', async () => {
   assert.deepEqual(await metadataFor('metadata-test-missing'), { title: 'Not Found' })
 })
+
+
+test('Doris Tsao renders once as a native Neurotech podcast with verified metadata and 26 chapters', async () => {
+  const slug = "jbp-doris-tsao"
+  const video = "XS8EGnhxCtw"
+  const images = ["/images/talks/jbp-doris-tsao.jpg"]
+  const records = talks.filter((talk) => talk.slug === slug)
+  assert.equal(records.length, 1, 'missing the Doris Tsao episode')
+  const [talk] = records
+  assert.equal(talks.filter((item) => item.html?.includes(`youtube ${video} `)).length, 1)
+  assert.equal(talk.title, "Cracking the Neural Code of Consciousness | Dr. Doris Tsao")
+  assert.equal(new Date(talk.date).toISOString().slice(0, 10), "2026-12-07")
+  assert.equal(talk.venue_url, "https://www.juanbenetpodcast.com/p/doris-tsao-astera-neuro")
+  assert.deepEqual(talk.authors, ['juan-benet', 'Doris Tsao'])
+  assert.deepEqual(talk.areas, ['neurotech'])
+  assert.equal(fs.readFileSync(`public${images[0]}`).subarray(0, 3).toString('hex'), 'ffd8ff')
+  const metadata = await metadataFor(slug)
+  assert.deepEqual(metadata.openGraph.images, images)
+  assert.deepEqual(metadata.twitter.images, images)
+  const { document } = new JSDOM(renderToStaticMarkup(await TalkPage({ params: Promise.resolve({ slug }) }))).window
+  assert.equal(document.querySelector('h1').textContent, talk.title)
+  assert.deepEqual([...document.querySelectorAll('iframe')].map((element) => element.getAttribute('src')), [`https://www.youtube.com/embed/${video}`])
+  const byline = document.querySelector('h1').nextElementSibling
+  assert.ok(byline.textContent.includes('Doris Tsao'))
+  assert.ok(![...byline.querySelectorAll('a')].some((a) => a.textContent === 'Doris Tsao'))
+  const notes = document.querySelector('.page-content')
+  assert.equal(notes.querySelectorAll('ul:first-of-type li').length, 26)
+  assert.match(notes.textContent, /01:41:01.*Talking to animals/)
+  assert.equal(notes.textContent.includes('{{'), false)
+  const href = `/talks/${slug}/`
+  assert.deepEqual(JSON.parse(fs.readFileSync('public/search-index.json', 'utf8')).filter((row) => row.relpermalink === href).map((row) => row.title), [talk.title])
+  assert.ok(fs.readFileSync('public/feed.xml', 'utf8').includes(`https://www.plrd.org${href}`))
+})
