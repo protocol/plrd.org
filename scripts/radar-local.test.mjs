@@ -53,20 +53,18 @@ test('Insights never fetches external Radar even with a healthy configured Curat
   assert.equal(elementsOfType(tree, InsightsExplorer)[0].props.initialArea, 'neurotech')
 })
 
-test('the latest native episode leads Radar ahead of the Neuro Atlas article', async (t) => {
-  const { radar } = await renderInsights(t)
-  const [podcast, article] = radar.items
-  assert.equal(podcast.key, 'talk-jbp-martin-borch-jensen')
+test('Martin Borch Jensen and Neuro Atlas remain discoverable in native Insights as newer items enter Radar', async (t) => {
+  const { tree } = await renderInsights(t)
+  const sections = elementsOfType(tree, InsightsExplorer)[0].props.sections
+  const podcast = sections.find((section) => section.key === 'talks').items.find((item) => item.key === 'jbp-martin-borch-jensen')
   assert.equal(podcast.title, 'How to Get Faster Cures for All Diseases | Martin Borch Jensen')
-  assert.equal(podcast.type, 'Podcast')
-  assert.equal(podcast.areaSlug, 'neurotech')
-  assert.equal(podcast.date, 'Nov 30, 2026')
+  assert.deepEqual(podcast.areas, ['neurotech'])
+  assert.equal(podcast.eyebrow, 'Juan Benet Podcast · Podcast · Nov 30, 2026')
   assert.equal(podcast.href, '/talks/jbp-martin-borch-jensen/')
   assert.equal(podcast.image, '/images/talks/jbp-martin-borch-jensen.jpg')
-  assert.equal(article.key, 'blog-introducing-neuro-atlas')
-  assert.equal(article.date, 'Nov 19, 2026')
+  const article = sections.flatMap((section) => section.items).find((item) => item.key === 'introducing-neuro-atlas')
+  assert.equal(new Date(article.date).toISOString().slice(0, 10), '2026-11-19')
   assert.equal(article.href, 'https://www.plneuro.xyz/insights/introducing-neuro-atlas/')
-  assert.equal(radar.edition, 'November 2026 Radar')
 })
 
 test('AUA ethical-AI podcast retains its verified metadata in the complete Insights catalog', async (t) => {

@@ -33,6 +33,7 @@ export default async function TalksPage() {
     title: talk.title,
     description: talk.abstract,
     areas: talk.areas ?? [],
+    ...(talk.coverFit ? { imageFit: talk.coverFit } : {}),
     image:
       talk.coverImage ||
       youtubeThumb(talk.html) ||

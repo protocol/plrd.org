@@ -48,6 +48,8 @@ export type Talk = {
   abstract: string
   /** Optional local cover override for cards and social metadata. */
   coverImage?: string
+  /** Keep all of a text-bearing cover visible in native cards. */
+  coverFit?: 'contain'
   /** Opt in to rendered episode notes below the native embeds. */
   showBody?: boolean
   html: string

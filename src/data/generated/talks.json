@@ -1,5 +1,25 @@
 [
   {
+    "slug": "jbp-doris-tsao",
+    "title": "Cracking the Neural Code of Consciousness | Dr. Doris Tsao",
+    "date": "2026-12-07",
+    "venue": "Juan Benet Podcast",
+    "venue_url": "https://www.juanbenetpodcast.com/p/doris-tsao-astera-neuro",
+    "venue_location": "Podcast",
+    "authors": [
+      "juan-benet",
+      "Doris Tsao"
+    ],
+    "areas": [
+      "neurotech"
+    ],
+    "abstract": "Astera Neuro’s chief scientist Doris Tsao on how her lab decoded faces from neural activity, and what it would take to turn consciousness into an experimental science.",
+    "coverImage": "/images/talks/jbp-doris-tsao.jpg",
+    "coverFit": "contain",
+    "showBody": true,
+    "html": "<p>{{&#x3C; youtube XS8EGnhxCtw >}}</p>\n<p><em>Astera Neuro’s chief scientist Doris Tsao on how her lab decoded faces from neural activity, and what it would take to turn consciousness into an experimental science.</em></p>\n<p>Juan Benet speaks with <a href=\"https://astera.org/team/doris-tsao/\">Doris Tsao</a> about what the primate brain’s face patches reveal about visual recognition—and why recognizing something is different from consciously seeing it.</p>\n<p>They discuss <a href=\"https://astera.org/neuroscience/\">Astera Neuro’s research program</a>, Tsao’s theory of consciousness as an internal model of the world, how holographic optogenetics might help test ideas about working memory, and what researchers could learn from a primate connectome.</p>\n<p><strong>Listen &#x26; watch:</strong> <a href=\"https://www.youtube.com/watch?v=XS8EGnhxCtw\">YouTube</a> · <a href=\"https://open.spotify.com/episode/3E3cSE5mz1M1yfMP0dyAWL\">Spotify</a> · <a href=\"https://podcasts.apple.com/us/podcast/cracking-the-neural-code-of-consciousness-dr-doris-tsao/id1896309854?i=1000806232921\">Apple Podcasts</a></p>\n<h2>Chapters</h2>\n<ul>\n<li><strong>00:00:00</strong> — Intro: Doris Tsao</li>\n<li><strong>00:01:14</strong> — Engineering consciousness</li>\n<li><strong>00:06:16</strong> — Science and tech cores</li>\n<li><strong>00:12:57</strong> — Vision: retina to V1</li>\n<li><strong>00:15:25</strong> — Ventral vs. dorsal streams</li>\n<li><strong>00:19:05</strong> — Face patches</li>\n<li><strong>00:20:00</strong> — Grandmother neurons</li>\n<li><strong>00:21:41</strong> — Predictive coding</li>\n<li><strong>00:23:51</strong> — Recognition vs. awareness</li>\n<li><strong>00:25:30</strong> — What is consciousness?</li>\n<li><strong>00:28:59</strong> — Panpsychism, thermostats</li>\n<li><strong>00:32:32</strong> — Holographic optogenetics</li>\n<li><strong>00:36:14</strong> — Writing to working memory</li>\n<li><strong>00:37:57</strong> — The language of thought</li>\n<li><strong>00:44:28</strong> — The binding problem</li>\n<li><strong>00:49:32</strong> — Zombies and China brains</li>\n<li><strong>00:59:55</strong> — Digital consciousness</li>\n<li><strong>01:04:00</strong> — Mind uploading</li>\n<li><strong>01:09:45</strong> — A new culture for science</li>\n<li><strong>01:13:37</strong> — Lessons from frontier AI labs</li>\n<li><strong>01:17:45</strong> — AI in the lab</li>\n<li><strong>01:21:59</strong> — Primate connectomes</li>\n<li><strong>01:28:52</strong> — Superintelligence and merging</li>\n<li><strong>01:34:44</strong> — The bicameral mind</li>\n<li><strong>01:37:30</strong> — Memetics</li>\n<li><strong>01:41:01</strong> — Talking to animals</li>\n</ul>\n<h2>Links &#x26; references</h2>\n<ul>\n<li><a href=\"https://astera.org/understanding-and-engineering-consciousness/\">Understanding and engineering consciousness — Astera Institute</a></li>\n<li><a href=\"https://doi.org/10.64898/2026.10.15.759299\">Rapid alternation of conscious and suppressed stimulus representations in the primate brain — preprint</a></li>\n<li><a href=\"https://www.cell.com/cell/fulltext/S0092-8674(17)30538-X\">The Code for Facial Identity in the Primate Brain — Cell</a></li>\n<li><a href=\"https://www.juanbenetpodcast.com/p/doris-tsao-astera-neuro\">Full episode notes and references</a></li>\n</ul>\n"
+  },
+  {
     "slug": "jbp-martin-borch-jensen",
     "title": "How to Get Faster Cures for All Diseases | Martin Borch Jensen",
     "date": "2026-11-30",
