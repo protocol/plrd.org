@@ -1,5 +1,25 @@
 [
   {
+    "slug": "jbp-catalin-mitelut",
+    "title": "Free Will, AI and the Race to Emulate the Brain | Dr. Catalin Mitelut",
+    "date": "2026-12-11",
+    "venue": "Juan Benet Podcast",
+    "venue_url": "https://www.juanbenetpodcast.com/p/free-will-ai-and-the-race-to-emulate",
+    "venue_location": "Podcast",
+    "authors": [
+      "juan-benet",
+      "Catalin Mitelut"
+    ],
+    "areas": [
+      "neurotech"
+    ],
+    "abstract": "Netholabs co-founder Catalin Mitelut on what a virtual mouse would need to do to count as an emulation, and what brain activity before a decision can tell us about free will.",
+    "coverImage": "/images/talks/jbp-catalin-mitelut.jpg",
+    "coverFit": "contain",
+    "showBody": true,
+    "html": "<p>{{&#x3C; youtube 03kRZJMfMO4 >}}</p>\n<p><em>Netholabs co-founder Catalin Mitelut on what a virtual mouse would need to do to count as an emulation, and what brain activity before a decision can tell us about free will.</em></p>\n<p>Juan Benet speaks with <a href=\"https://mitelut.com/\">Catalin Mitelut</a>, co-founder and CEO of <a href=\"https://netholabs.com/\">Netholabs</a>, about functional brain emulation: training models on recordings of neural activity and behavior rather than starting with a map of every neuron. They discuss why Netholabs is starting with mice, what would distinguish a faithful emulation from a plausible imitation, and whether an emulation could retain personal memories.</p>\n<p>The conversation connects Mitelut’s research on the readiness potential—brain activity that can precede a voluntary movement—to questions about free will, consciousness, and how to recognize agency in AI systems.</p>\n<p><strong>Listen &#x26; watch:</strong> <a href=\"https://www.youtube.com/watch?v=03kRZJMfMO4\">YouTube</a> · <a href=\"https://open.spotify.com/episode/2YZbfWu6axlYpBZwo1jDzO\">Spotify</a> · <a href=\"https://podcasts.apple.com/us/podcast/free-will-ai-and-the-race-to-emulate-the-brain/id1896309854?i=1000806992202\">Apple Podcasts</a></p>\n<h2>Chapters</h2>\n<ul>\n<li><strong>00:00:00</strong> — Intro: Catalin Mitelut</li>\n<li><strong>00:02:20</strong> — Zen and where thoughts come from</li>\n<li><strong>00:06:01</strong> — Physics, philosophy, free will</li>\n<li><strong>00:09:44</strong> — From refugee lawyer to neuroscience</li>\n<li><strong>00:11:37</strong> — Allen Institute and Blue Brain</li>\n<li><strong>00:13:37</strong> — Neuropixels</li>\n<li><strong>00:17:12</strong> — Why the brain is so hard</li>\n<li><strong>00:20:20</strong> — Neurons, degeneracy, connectomes</li>\n<li><strong>00:25:54</strong> — The Blue Brain Project</li>\n<li><strong>00:30:18</strong> — Studying free will in mice</li>\n<li><strong>00:30:56</strong> — The readiness potential</li>\n<li><strong>00:39:44</strong> — Determinism and compatibilism</li>\n<li><strong>00:50:56</strong> — Free action and mouse consciousness</li>\n<li><strong>00:53:14</strong> — The neuroscience of agency</li>\n<li><strong>01:00:53</strong> — Agency circuits in AI models</li>\n<li><strong>01:04:01</strong> — Do AI models have a self?</li>\n<li><strong>01:10:23</strong> — AI agent swarms</li>\n<li><strong>01:14:53</strong> — Free will and AI safety</li>\n<li><strong>01:16:59</strong> — A theory of neural emulators</li>\n<li><strong>01:24:52</strong> — Hi-fi vs. lo-fi brain emulation</li>\n<li><strong>01:30:09</strong> — Philosophical zombies</li>\n<li><strong>01:36:41</strong> — Substrate independence</li>\n<li><strong>01:44:17</strong> — The personal-memory problem</li>\n<li><strong>01:48:09</strong> — Brain foundation models</li>\n<li><strong>01:50:07</strong> — Backups, copies and teleporters</li>\n<li><strong>01:55:11</strong> — Solving free will for humans</li>\n<li><strong>02:02:33</strong> — Why AI timelines matter to Netholabs</li>\n<li><strong>02:08:41</strong> — Brain-like models for interpretability</li>\n<li><strong>02:13:39</strong> — Netholabs: neuroscience + ethology</li>\n<li><strong>02:22:13</strong> — A virtual mouse</li>\n<li><strong>02:24:11</strong> — What Netholabs records</li>\n<li><strong>02:33:55</strong> — The translation crisis</li>\n<li><strong>02:38:00</strong> — Building the team</li>\n<li><strong>02:48:43</strong> — Star Trek and the principle of hope</li>\n</ul>\n<h2>Links &#x26; references</h2>\n<ul>\n<li><a href=\"https://arxiv.org/abs/2405.13394\">A Theory of Neural Emulators</a></li>\n<li><a href=\"https://www.juanbenetpodcast.com/p/free-will-ai-and-the-race-to-emulate\">Full episode notes and references</a></li>\n</ul>\n"
+  },
+  {
     "slug": "jbp-doris-tsao",
     "title": "Cracking the Neural Code of Consciousness | Dr. Doris Tsao",
     "date": "2026-12-07",
