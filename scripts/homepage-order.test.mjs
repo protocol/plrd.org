@@ -217,3 +217,29 @@ test('the Doris Tsao episode reaches the actual homepage carousel and native Neu
   const talksPage = new JSDOM(renderToStaticMarkup(createElement(AreaFilteredListing, listing.props))).window.document
   assert.ok(talksPage.querySelector(`a[href="${href}"] .bg-contain.bg-no-repeat`))
 })
+
+test('Catalin Mitelut reaches the homepage carousel and the native Neurotech Talks & Podcasts listing', async () => {
+  const slug = "jbp-catalin-mitelut"
+  const href = `/talks/${slug}/`
+  const talk = talks.find((item) => item.slug === slug)
+  assert.ok(talk, 'missing the Catalin Mitelut episode')
+  const carousel = elements(await HomePage()).find((node) => node.type === InsightCarousel)
+  const items = carousel.props.items
+  const prior = items.findIndex((item) => item.slug === 'jbp-doris-tsao')
+  assert.ok(prior >= 0 && items.findIndex((item) => item.slug === slug) < prior)
+  assert.equal(items.filter((item) => item.slug === slug).length, 1)
+  const home = new JSDOM(renderToStaticMarkup(createElement(InsightCarousel, carousel.props))).window.document
+  const card = home.querySelector(`a[href="${href}"]`)
+  assert.equal(card.querySelector('h4').textContent, talk.title)
+  assert.ok(card.querySelector('.bg-contain.bg-no-repeat').style.backgroundImage.includes(talk.coverImage))
+  const explorer = elements(await InsightsPage({ searchParams: Promise.resolve({ area: 'neurotech' }) })).find((node) => node.type === InsightsExplorer)
+  const section = explorer.props.sections.find((item) => item.key === 'talks')
+  assert.equal(section.label, 'Talks & Podcasts')
+  assert.deepEqual(section.items.filter((item) => item.key === slug), [{
+    key: slug, href, eyebrow: 'Juan Benet Podcast · Podcast · Dec 11, 2026',
+    title: talk.title, description: talk.abstract, areas: ['neurotech'], image: talk.coverImage, imageFit: 'contain', date: talk.date,
+  }])
+  const insights = new JSDOM(renderToStaticMarkup(createElement(InsightsExplorer, explorer.props))).window.document
+  assert.equal(insights.querySelector(`a[href="${href}"] h3`).textContent, talk.title)
+  assert.ok(insights.querySelector(`a[href="${href}"] .bg-contain.bg-no-repeat`))
+})

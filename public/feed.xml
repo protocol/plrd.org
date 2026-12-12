@@ -7,6 +7,12 @@
     <atom:link href="https://www.plrd.org/feed.xml" rel="self" type="application/rss+xml"/>
     
     <item>
+      <title><![CDATA[Free Will, AI and the Race to Emulate the Brain | Dr. Catalin Mitelut]]></title>
+      <link>https://www.plrd.org/talks/jbp-catalin-mitelut/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Netholabs co-founder Catalin Mitelut on what a virtual mouse would need to do to count as an emulation, and what brain activity before a decision can tell us about free will.]]></description>
+    </item>
+    <item>
       <title><![CDATA[Cracking the Neural Code of Consciousness | Dr. Doris Tsao]]></title>
       <link>https://www.plrd.org/talks/jbp-doris-tsao/</link>
       <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
@@ -95,12 +101,6 @@
       <link>https://www.plrd.org/talks/jbp-jacques-carolan/</link>
       <pubDate>Fri, 29 May 2026 00:00:00 GMT</pubDate>
       <description><![CDATA[Juan Benet speaks with Jacques Carolan, a founding Programme Director at ARIA, about getting breakthrough brain treatments to everyone, how ambitious science programs can accelerate neurotechnology, and what it takes to move hard neurotech ideas toward patient impact.]]></description>
-    </item>
-    <item>
-      <title><![CDATA[Ben Rapoport — Treating Paralysis and Digitizing Brain Data]]></title>
-      <link>https://www.plrd.org/talks/jbp-ben-rapoport/</link>
-      <pubDate>Mon, 11 May 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[Juan Benet speaks with Ben Rapoport of Precision Neuroscience about treating paralysis, building scalable brain-computer-interface platforms, and how high-quality neural data can transform both clinical care and computational neuroscience.]]></description>
     </item>
     <item>
       <title><![CDATA[How to Obtain a Complete Human Connectome at Synaptic Resolution Within the Next Decade]]></title>

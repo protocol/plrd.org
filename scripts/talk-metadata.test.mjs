@@ -161,3 +161,35 @@ test('Doris Tsao renders once as a native Neurotech podcast with verified metada
   assert.deepEqual(JSON.parse(fs.readFileSync('public/search-index.json', 'utf8')).filter((row) => row.relpermalink === href).map((row) => row.title), [talk.title])
   assert.ok(fs.readFileSync('public/feed.xml', 'utf8').includes(`https://www.plrd.org${href}`))
 })
+
+test('Catalin Mitelut has a single native Neurotech detail page with the original artwork and 34 chapters', async () => {
+  const slug = "jbp-catalin-mitelut"
+  const video = "03kRZJMfMO4"
+  const records = talks.filter((talk) => talk.slug === slug)
+  assert.equal(records.length, 1, 'missing the Catalin Mitelut episode')
+  const [talk] = records
+  assert.equal(talks.filter((item) => item.html?.includes(`youtube ${video} `)).length, 1)
+  assert.equal(talk.title, "Free Will, AI and the Race to Emulate the Brain | Dr. Catalin Mitelut")
+  assert.equal(new Date(talk.date).toISOString().slice(0, 10), "2026-12-11")
+  assert.equal(talk.venue_url, "https://www.juanbenetpodcast.com/p/free-will-ai-and-the-race-to-emulate")
+  assert.deepEqual(talk.authors, ['juan-benet', 'Catalin Mitelut'])
+  assert.deepEqual(talk.areas, ['neurotech'])
+  assert.equal(talk.coverFit, 'contain')
+  assert.equal(talk.coverImage, "/images/talks/jbp-catalin-mitelut.jpg")
+  const metadata = await metadataFor(slug)
+  assert.deepEqual(metadata.openGraph.images, [talk.coverImage])
+  assert.deepEqual(metadata.twitter.images, [talk.coverImage])
+  assert.equal(fs.readFileSync(`public${talk.coverImage}`).subarray(0, 3).toString('hex'), 'ffd8ff')
+  const { document } = new JSDOM(renderToStaticMarkup(await TalkPage({ params: Promise.resolve({ slug }) }))).window
+  assert.equal(document.querySelector('h1').textContent, talk.title)
+  assert.deepEqual([...document.querySelectorAll('iframe')].map((frame) => frame.getAttribute('src')), [`https://www.youtube.com/embed/${video}`])
+  const byline = document.querySelector('h1').nextElementSibling
+  assert.ok(byline.textContent.includes('Catalin Mitelut'))
+  assert.ok(![...byline.querySelectorAll('a')].some((a) => a.textContent === 'Catalin Mitelut'))
+  const notes = document.querySelector('.page-content')
+  assert.equal(notes.querySelectorAll('ul:first-of-type li').length, 34)
+  assert.match(notes.textContent, /02:48:43.*Star Trek and the principle of hope/)
+  const href = `/talks/${slug}/`
+  assert.deepEqual(JSON.parse(fs.readFileSync('public/search-index.json', 'utf8')).filter((row) => row.relpermalink === href).map((row) => row.title), [talk.title])
+  assert.ok(fs.readFileSync('public/feed.xml', 'utf8').includes(`https://www.plrd.org${href}`))
+})
