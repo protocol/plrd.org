@@ -1,5 +1,25 @@
 [
   {
+    "slug": "jbp-andrew-critch",
+    "title": "It’s Crunch Time! Can Math Save Us From Superintelligence? | Dr. Andrew Critch",
+    "date": "2026-12-16",
+    "venue": "Juan Benet Podcast",
+    "venue_url": "https://www.juanbenetpodcast.com/p/can-math-save-us-from-superintelligence",
+    "venue_location": "Podcast",
+    "authors": [
+      "juan-benet",
+      "Andrew Critch"
+    ],
+    "areas": [
+      "ai-robotics"
+    ],
+    "abstract": "Mathematician and AI forecaster Andrew Critch joins Juan Benet to discuss what mathematics can tell us about the risks of superintelligence and how to reduce them.",
+    "coverImage": "/images/talks/jbp-andrew-critch.jpg",
+    "coverFit": "contain",
+    "showBody": true,
+    "html": "<p>{{&#x3C; youtube 83qjYTtOaKs >}}</p>\n<p><em>Mathematician and AI forecaster Andrew Critch joins Juan Benet to discuss what mathematics can tell us about the risks of superintelligence and how to reduce them.</em></p>\n<p><a href=\"https://acritch.com/\">Andrew Critch</a> is executive director of the <a href=\"https://maisi.org/\">Mathematical AI Safety Institute (MAISI)</a>, which he co-founded with 2026 Fields Medalist Jacob Tsimerman. Juan and Critch discuss why language models put us on a different path from AlphaZero, what makes AI progress hard to forecast, and why mathematicians are turning to AI safety.</p>\n<p>They also debate who would govern a system that uses zero-knowledge proofs to detect threats while preserving privacy, and how looking for evidence of trustworthiness can make cooperation more likely.</p>\n<p><strong>Listen &#x26; watch:</strong> <a href=\"https://www.youtube.com/watch?v=83qjYTtOaKs\">YouTube</a> · <a href=\"https://open.spotify.com/episode/4CRexpdaP6SwaRzJuatrhy\">Spotify</a></p>\n<h2>Chapters</h2>\n<ul>\n<li><strong>00:00:00</strong> — Introducing Andrew Critch</li>\n<li><strong>00:02:13</strong> — Hawking and machines that do physics</li>\n<li><strong>00:04:06</strong> — Why math: knowledge you can verify</li>\n<li><strong>00:07:08</strong> — Andrew Ng's bibliographies</li>\n<li><strong>00:12:12</strong> — Forecasting, and AlphaGo 10 years early</li>\n<li><strong>00:13:08</strong> — Vibe chemistry: materials are next</li>\n<li><strong>00:14:42</strong> — Math falls to AI first</li>\n<li><strong>00:19:38</strong> — A 10% chance we lose control of AI</li>\n<li><strong>00:22:01</strong> — Humanoid robots by 2031</li>\n<li><strong>00:23:59</strong> — Why he can't forecast the labs</li>\n<li><strong>00:27:13</strong> — Cybersecurity and home robots</li>\n<li><strong>00:27:49</strong> — Sci-fi and AI bans</li>\n<li><strong>00:29:03</strong> — Coordination at every scale</li>\n<li><strong>00:32:45</strong> — p(doom) 10%, p(bloom) 25%</li>\n<li><strong>00:33:41</strong> — Tsimerman, the Fields Medal, and math</li>\n<li><strong>00:37:01</strong> — \"Alignment is a relation\"</li>\n<li><strong>00:38:18</strong> — Why language models beat AlphaZero</li>\n<li><strong>00:42:50</strong> — Humanity's addiction to intelligence</li>\n<li><strong>00:43:40</strong> — The Doomsday Index and hyperstition</li>\n<li><strong>00:45:56</strong> — Zero-knowledge surveillance</li>\n<li><strong>00:51:07</strong> — Debate: who governs the watchers?</li>\n<li><strong>01:08:17</strong> — Governance has to be built in</li>\n<li><strong>01:11:15</strong> — AI re-engineering its own paradigm</li>\n<li><strong>01:15:41</strong> — Why mathematicians are showing up</li>\n<li><strong>01:16:02</strong> — Spotting rogue AI without running it</li>\n<li><strong>01:20:00</strong> — Scale-invariant ethics, orthogonality</li>\n<li><strong>01:23:50</strong> — Ethics aren't physics</li>\n<li><strong>01:32:21</strong> — The first rule of Morality Club</li>\n<li><strong>01:36:45</strong> — Moral pluralism and moral progress</li>\n<li><strong>01:43:32</strong> — The math of self-defense</li>\n<li><strong>01:49:48</strong> — Boundaries, property, and star voting</li>\n<li><strong>02:03:47</strong> — Löb's theorem and open-source games</li>\n<li><strong>02:17:25</strong> — Why trust-seekers end up trusting</li>\n<li><strong>02:21:18</strong> — Schelling Goodness and AI agents</li>\n<li><strong>02:30:56</strong> — MAISI's call to action</li>\n</ul>\n<h2>Links &#x26; references</h2>\n<ul>\n<li><a href=\"https://www.juanbenetpodcast.com/p/can-math-save-us-from-superintelligence\">Full episode notes and references</a></li>\n</ul>\n"
+  },
+  {
     "slug": "jbp-catalin-mitelut",
     "title": "Free Will, AI and the Race to Emulate the Brain | Dr. Catalin Mitelut",
     "date": "2026-12-11",
