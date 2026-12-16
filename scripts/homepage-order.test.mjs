@@ -243,3 +243,34 @@ test('Catalin Mitelut reaches the homepage carousel and the native Neurotech Tal
   assert.equal(insights.querySelector(`a[href="${href}"] h3`).textContent, talk.title)
   assert.ok(insights.querySelector(`a[href="${href}"] .bg-contain.bg-no-repeat`))
 })
+
+test('Andrew Critch appears in the homepage carousel and native AI & Robotics podcast listings', async () => {
+  const slug = 'jbp-andrew-critch'
+  const href = '/talks/jbp-andrew-critch/'
+  const talk = talks.find((item) => item.slug === slug)
+  assert.ok(talk, 'missing the Andrew Critch episode')
+  const carousel = elements(await HomePage()).find((node) => node.type === InsightCarousel)
+  assert.equal(carousel.props.items.filter((item) => item.slug === slug).length, 1)
+  const home = new JSDOM(renderToStaticMarkup(createElement(InsightCarousel, carousel.props))).window.document
+  const card = home.querySelector(`a[href="${href}"]`)
+  assert.equal(card.querySelector('h4').textContent, talk.title)
+  const oldTZ = process.env.TZ
+  try {
+    process.env.TZ = 'America/Los_Angeles'
+    const pacificHome = new JSDOM(renderToStaticMarkup(createElement(InsightCarousel, carousel.props))).window.document
+    assert.match(pacificHome.querySelector(`a[href="${href}"]`).textContent, /Dec 16, 2026/)
+  } finally {
+    if (oldTZ === undefined) delete process.env.TZ
+    else process.env.TZ = oldTZ
+  }
+  assert.ok(card.querySelector('.bg-contain.bg-no-repeat').style.backgroundImage.includes(talk.coverImage))
+  const explorer = elements(await InsightsPage({ searchParams: Promise.resolve({ area: 'ai-robotics' }) })).find((node) => node.type === InsightsExplorer)
+  const section = explorer.props.sections.find((item) => item.key === 'talks')
+  assert.equal(section.label, 'Talks & Podcasts')
+  assert.deepEqual(section.items.filter((item) => item.key === slug), [{
+    key: slug, href, eyebrow: 'Juan Benet Podcast · Podcast · Dec 16, 2026',
+    title: talk.title, description: talk.abstract, areas: ['ai-robotics'], image: talk.coverImage, imageFit: 'contain', date: talk.date,
+  }])
+  const document = new JSDOM(renderToStaticMarkup(createElement(InsightsExplorer, explorer.props))).window.document
+  assert.equal(document.querySelector(`a[href="${href}"]:has(h3) h3`).textContent, talk.title)
+})

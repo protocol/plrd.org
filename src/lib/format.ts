@@ -1,7 +1,12 @@
 export function formatDate(dateStr: string): string {
   if (!dateStr) return ''
   const d = new Date(dateStr)
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  // A publication day has no local time. Date-only ISO inputs parse at UTC midnight.
+  const calendarDay = /^\d{4}-\d{2}-\d{2}$/.test(dateStr)
+  return d.toLocaleDateString('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric',
+    ...(calendarDay ? { timeZone: 'UTC' } : {}),
+  })
 }
 
 export function externalSourceLabel(url: string): string {
