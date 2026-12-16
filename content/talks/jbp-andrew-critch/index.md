@@ -21,7 +21,7 @@ _Mathematician and AI forecaster Andrew Critch joins Juan Benet to discuss what 
 
 [Andrew Critch](https://acritch.com/) is executive director of the [Mathematical AI Safety Institute (MAISI)](https://maisi.org/), which he co-founded with 2026 Fields Medalist Jacob Tsimerman. Juan and Critch discuss why language models put us on a different path from AlphaZero, what makes AI progress hard to forecast, and why mathematicians are turning to AI safety.
 
-They also debate who would govern a system that uses zero-knowledge proofs to detect threats while preserving privacy, and how looking for evidence of trustworthiness can make cooperation more likely.
+They also debate how zero-knowledge surveillance might affect privacy, who would govern it, and how looking for reasons to trust can make cooperation more likely.
 
 **Listen & watch:** [YouTube](https://www.youtube.com/watch?v=83qjYTtOaKs) · [Spotify](https://open.spotify.com/episode/4CRexpdaP6SwaRzJuatrhy)
 

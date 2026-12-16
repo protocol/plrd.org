@@ -254,6 +254,15 @@ test('Andrew Critch appears in the homepage carousel and native AI & Robotics po
   const home = new JSDOM(renderToStaticMarkup(createElement(InsightCarousel, carousel.props))).window.document
   const card = home.querySelector(`a[href="${href}"]`)
   assert.equal(card.querySelector('h4').textContent, talk.title)
+  const oldTZ = process.env.TZ
+  try {
+    process.env.TZ = 'America/Los_Angeles'
+    const pacificHome = new JSDOM(renderToStaticMarkup(createElement(InsightCarousel, carousel.props))).window.document
+    assert.match(pacificHome.querySelector(`a[href="${href}"]`).textContent, /Dec 16, 2026/)
+  } finally {
+    if (oldTZ === undefined) delete process.env.TZ
+    else process.env.TZ = oldTZ
+  }
   assert.ok(card.querySelector('.bg-contain.bg-no-repeat').style.backgroundImage.includes(talk.coverImage))
   const explorer = elements(await InsightsPage({ searchParams: Promise.resolve({ area: 'ai-robotics' }) })).find((node) => node.type === InsightsExplorer)
   const section = explorer.props.sections.find((item) => item.key === 'talks')
