@@ -74,6 +74,8 @@ export type BlogPost = {
   /** Focus-area slugs (e.g. 'neurotech') — drives the Insights focus-area filter. */
   areas: string[]
   external_url: string
+  /** Original publication URL for a locally rendered cross-post. */
+  canonical_url?: string
   /**
    * URL of the post's cover image. For external blog posts (the common case
    * — `external_url` set, body empty), `scripts/build-content.mjs` fetches
