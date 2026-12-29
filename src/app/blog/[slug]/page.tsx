@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import Script from 'next/script'
 import { blogPosts } from '@/lib/content'
 import { siteConfig } from '@/lib/site-config'
 import { formatDate } from '@/lib/format'
@@ -26,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = blogPosts.find((p) => p.slug === slug)
   if (!post) return { title: 'Not Found' }
-  // External stubs live on their original home — point search engines there.
-  const canonical = post.external_url || `/blog/${post.slug}/`
+  // A full cross-post has a native route, but credits the original canonical.
+  const canonical = post.canonical_url || post.external_url || `/blog/${post.slug}/`
   const metaDescription = post.description || post.summary
   return {
     title: post.title,
@@ -80,6 +81,9 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       )}
       {post.html && renderBody(post.html)}
+      {post.slug === '2026-in-neuro' && (
+        <Script src="/images/blog/2026-in-neuro/milestones-size.js" strategy="afterInteractive" />
+      )}
     </div>
   )
 }

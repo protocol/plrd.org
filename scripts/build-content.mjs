@@ -258,6 +258,7 @@ async function buildBlog() {
       authors: b.authors || [],
       areas: b.areas || [],
       external_url: b.external_url || '',
+      ...(b.canonical_url ? { canonical_url: b.canonical_url } : {}),
       coverImage,
       html: renderMd(b.content),
       unlisted: b.unlisted === true,

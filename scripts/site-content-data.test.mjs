@@ -174,12 +174,12 @@ test('current blog identity/visibility policy is independent of initial prose, m
     assert.equal(metadata.title, post.title)
     assert.equal(metadata.description, post.description || post.summary)
     assert.equal(metadata.openGraph.publishedTime, post.date || undefined)
-    assert.equal(metadata.alternates.canonical, post.external_url || `/blog/${post.slug}/`)
+    assert.equal(metadata.alternates.canonical, post.canonical_url || post.external_url || `/blog/${post.slug}/`)
     assert.deepEqual(metadata.robots, post.unlisted
       ? { index: false, follow: false, googleBot: { index: false, follow: false } }
       : undefined)
     const entries = sitemap.filter(entry => new URL(entry.url).pathname === `/blog/${post.slug}/`)
-    assert.equal(entries.length, !post.unlisted && !post.external_url ? 1 : 0, 'sitemap visibility/duplicate policy')
+    assert.equal(entries.length, !post.unlisted && !post.external_url && !post.canonical_url ? 1 : 0, 'sitemap visibility/duplicate policy')
   }
   assert.deepEqual(await source('lib/indexer.ts').fetchAtproPosts(), [], 'archived documents must not add duplicate or unlisted cards')
   assert.equal(network.mock.callCount(), 0)

@@ -36,11 +36,12 @@ export default async function BlogPage() {
   const tiles: FilterableTile[] = [
     ...blogPosts.map((post) => {
       const isExternal = !!post.external_url
+      const sourceUrl = post.external_url || post.canonical_url
       return {
         key: post.slug,
         href: post.external_url || `/blog/${post.slug}/`,
         external: isExternal,
-        eyebrow: [isExternal ? externalSourceLabel(post.external_url) : 'PL R&D', formatDate(post.date)].filter(Boolean).join(' · '),
+        eyebrow: [sourceUrl ? externalSourceLabel(sourceUrl) : 'PL R&D', formatDate(post.date)].filter(Boolean).join(' · '),
         title: post.title,
         description: post.summary,
         areas: post.areas ?? [],
